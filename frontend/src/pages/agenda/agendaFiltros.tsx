@@ -1,40 +1,37 @@
-import { Grid, TextField, MenuItem, Button } from '@mui/material'
+import { Grid, TextField, Button } from '@mui/material'
 
-export default function AgendaFiltros({
-  medicos,
-  medicoId,
-  setMedicoId,
-  data,
-  setData,
-  paciente,
-  setPaciente,
-  onBuscar,
-}: any) {
+interface Props {
+  onNovo: () => void
+}
+
+export default function AgendaFiltros({ onNovo }: Props) {
   return (
-    <Grid container spacing={2} sx={{ mb: 2 }}>
+    <Grid container spacing={2} padding={2}>
       <Grid item xs={3}>
-        <TextField select label="Profissional" fullWidth value={medicoId}
-          onChange={e => setMedicoId(e.target.value)}>
-          {medicos.map((m: any) => (
-            <MenuItem key={m.id} value={m.id}>{m.nome}</MenuItem>
-          ))}
-        </TextField>
+        <TextField label="Profissional" fullWidth />
       </Grid>
 
       <Grid item xs={3}>
-        <TextField type="date" label="Data" fullWidth
+        <TextField
+          type="date"
+          label="Data"
           InputLabelProps={{ shrink: true }}
-          value={data} onChange={e => setData(e.target.value)} />
+          fullWidth
+        />
       </Grid>
 
       <Grid item xs={4}>
-        <TextField label="Buscar paciente" fullWidth
-          value={paciente} onChange={e => setPaciente(e.target.value)} />
+        <TextField label="Buscar paciente" fullWidth />
       </Grid>
 
-      <Grid item xs={2}>
-        <Button fullWidth variant="contained" onClick={onBuscar}>
-          Buscar
+      <Grid item xs={2} display="flex" alignItems="center" gap={1}>
+        <Button
+          variant="contained"
+          color="primary"
+          onClick={onNovo}
+          fullWidth
+        >
+          Novo Agendamento
         </Button>
       </Grid>
     </Grid>

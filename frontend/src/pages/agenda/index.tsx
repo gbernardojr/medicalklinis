@@ -1,43 +1,53 @@
 import { useEffect, useState } from 'react'
-import api from '../../services/api'
-import AgendaFiltros from './agendaFiltros'
-import AgendaGrid from './agendaGrid'
+import { Box, Button, Stack, Typography } from '@mui/material'
+import { AgendaGrid } from './agendaGrid'
 import type { AgendaItem } from '../../types/agenda'
+import api  from '../../services/api'
 
-export default function AgendaPage() {
-  const [medicos, setMedicos] = useState([])
-  const [agenda, setAgenda] = useState<AgendaItem[]>([])
-  const [medicoId, setMedicoId] = useState('')
-  const [data, setData] = useState('')
-  const [paciente, setPaciente] = useState('')
+export default function Agenda() {
+  const [agendamentos, setAgendamentos] = useState<AgendaItem[]>([])
 
   useEffect(() => {
-    api.get('/medicos').then(r => setMedicos(r.data))
+    api.get('/agenda')
+      .then(res => setAgendamentos(res.data ?? []))
+      .catch(() => setAgendamentos([]))
   }, [])
 
-  const buscarAgenda = () => {
-    api.get('/agenda', {
-      params: { medico_id: medicoId, data, paciente },
-    }).then(r => setAgenda(r.data))
+  function novoAgendamento() {
+    alert('Novo agendamento (modal será aberto)')
   }
 
-  const liberarHorario = (id: number) => {
-    api.delete(`/agenda/${id}`).then(buscarAgenda)
+  function liberarHorario(id: number) {
+    alert(`Liberar horário ${id}`)
   }
 
   return (
-    <>
-      <AgendaFiltros
-        medicos={medicos}
-        medicoId={medicoId}
-        setMedicoId={setMedicoId}
-        data={data}
-        setData={setData}
-        paciente={paciente}
-        setPaciente={setPaciente}
-        onBuscar={buscarAgenda}
+    <Box p={2}>
+      {/* CABEÇALHO */}
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="center"
+        mb={2}
+      >
+        <Typography variant="h5">
+          Agenda de Consultas
+        </Typography>
+
+        <Button
+          variant="contained"
+          color="primary"
+          onClick={novoAgendamento}
+        >
+          Novo Agendamento
+        </Button>
+      </Stack>
+
+      {/* GRID */}
+      <AgendaGrid
+        rows={agendamentos}
+        onLiberar={liberarHorario}
       />
-      <AgendaGrid agenda={agenda} onLiberar={liberarHorario} />
-    </>
+    </Box>
   )
 }
